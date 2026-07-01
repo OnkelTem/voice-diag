@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-diag"
+version = "0.1.0"
+description = "Acoustic voice quality tracker — CLI tool using Praat to record, analyze, and compare vocal sessions over time."
+requires-python = ">=3.12"
+dependencies = ["numpy"]
+
+[project.scripts]
+voice-diag = "voice_diag.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["voice_diag*"]
+
+[tool.setuptools.package-data]
+voice_diag = ["templates/*"]

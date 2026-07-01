@@ -4,6 +4,25 @@
 
 Объективное измерение качества голоса с помощью Praat для отслеживания изменений в течение дня и выявления факторов, влияющих на голос.
 
+## Архитектура
+
+```
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐
+│  CLI (Python) │────▶│  Praat Script │────▶│  CSV Report  │
+│  record      │     │  voice_analyzer│     │              │
+│  analyze     │     │  .praat       │     │  sessions/*  │
+│  compare     │     └──────────────┘     │  .csv        │
+│  list        │                          └─────────────┘
+└─────────────┘
+       │
+       ▼
+┌──────────────┐
+│  Config TOML │
+│  ~/.config/  │
+│  voice-diag/ │
+└──────────────┘
+```
+
 ## Формат тестовой записи
 
 - 5 нот: до-ре-ми-фа-соль **большой октавы** (C2-G2, 65–98 Hz)
@@ -23,37 +42,47 @@
 | **Jitter** | To PointProcess → Get jitter (local) | Стабильность частоты (усталость) |
 | **Shimmer** | To PointProcess → Get shimmer (local) | Стабильность амплитуды (усталость) |
 
-## Функции скрипта
-
-### Режим 1: Record & Analyze
-1. Открыть окно записи в Praat
-2. После записи — автоматическая сегментация по паузам (To TextGrid (silences))
-3. Для каждого из 15 сегментов — расчёт всех параметров
-4. Сохранение CSV-отчёта
-
-### Режим 2: Compare
-1. Выбрать два CSV-файла (например, утро и вечер)
-2. Построить таблицу дельт по каждому параметру для каждого звука
-3. Выделить критические изменения цветом
-
 ## Структура файлов проекта
 
 ```
 /projects/audio/voice-diag/
 ├── README.md
 ├── PLAN.md
+├── .gitignore
+├── pyproject.toml
+├── install.sh
+├── uninstall.sh
 ├── voice_analyzer.praat        # основной скрипт
+├── voice_diag/                 # Python-пакет
+│   ├── __init__.py
+│   ├── config.py               # загрузка TOML-конфига
+│   ├── templates/
+│   │   └── config.toml         # шаблон конфигурации
+│   ├── cli.py                  # точка входа argparse
+│   ├── analyze.py              # запуск Praat, парсинг CSV
+│   ├── compare.py              # дельты и цветная таблица
+│   └── models.py               # dataclass'ы
+├── scripts/
+│   └── generate_sample.py      # генерация тестового WAV
+├── docs/
+│   └── usage.md                # документация
 ├── sessions/                   # WAV + TextGrid файлы
-│   └── C2-G2_УАИ_2026-06-29_08-00.wav
-├── reports/                    # CSV отчёты
-│   └── session_2026-06-29_08-00.csv
-└── .gitignore
+└── reports/                    # CSV отчёты
 ```
 
 ## План реализации
 
-1. ✅ README.md, PLAN.md (текущий шаг)
-2. Создать .gitignore (WAV, TextGrid)
-3. Написать Praat-скрипт `voice_analyzer.praat`
-4. Настроить GitHub-репозиторий
-5. Тестирование на реальных записях
+1. ✅ README.md, PLAN.md, .gitignore (начальные)
+2. ✅ pyproject.toml (setuptools, entry point voice-diag)
+3. ✅ voice_diag/__init__.py (пустой)
+4. ✅ voice_diag/templates/config.toml (шаблон)
+5. ✅ voice_diag/config.py (load_config)
+6. ✅ voice_diag/models.py (Metrics, Segment, Session)
+7. ✅ voice_analyzer.praat (акустический анализ)
+8. ✅ voice_diag/analyze.py (Praat subprocess + CSV)
+9. ✅ voice_diag/compare.py (дельты, таблица)
+10. ✅ voice_diag/cli.py (argparse, 4 команды)
+11. ✅ scripts/generate_sample.py (тестовый WAV)
+12. ✅ docs/usage.md (документация)
+13. ✅ install.sh / uninstall.sh (установка)
+14. ✅ Тестирование (генерация, анализ, сравнение)

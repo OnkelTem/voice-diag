@@ -1,0 +1,21 @@
+# Voice Diagnostics configuration
+# Uncomment and modify values as needed.
+
+# Path to Praat executable (standalone or system)
+# praat_path = "praat"
+
+# Pitch analysis range (Hz)
+# pitch_floor = 50
+# pitch_ceiling = 150
+
+# Silence detection
+# silence_threshold = -25
+# min_silent_interval = 0.3
+# min_sounding_interval = 0.5
+
+# Output directories
+# sessions_dir = "~/.voice-diag/sessions"
+# reports_dir = "~/.voice-diag/reports"
+
+# Sound labels mapped to segments by position (in order of singing)
+# sounds = ["G2:У", "G2:А", "G2:И", "F2:У", "F2:А", "F2:И", "E2:У", "E2:А", "E2:И", "D2:У", "D2:А", "D2:И", "C2:У", "C2:А", "C2:И"]

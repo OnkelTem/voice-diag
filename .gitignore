@@ -2,3 +2,10 @@
 *.TextGrid
 sessions/
 reports/
+.venv/
+.tasks/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
