@@ -53,7 +53,7 @@ def analyze(wav_path: str, cfg: dict) -> list[Segment]:
             ),
         )
         segments.append(seg)
-    sounds = cfg.get("sounds", [])
+    sounds = cfg.get("sounds_flat", [])
     if sounds:
         count = min(len(segments), len(sounds))
         if len(segments) != len(sounds):

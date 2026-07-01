@@ -7,7 +7,7 @@ name = "voice-diag"
 version = "0.1.0"
 description = "Acoustic voice quality tracker — CLI tool using Praat to record, analyze, and compare vocal sessions over time."
 requires-python = ">=3.12"
-dependencies = ["numpy"]
+dependencies = ["numpy", "plotly"]
 
 [project.scripts]
 voice-diag = "voice_diag.cli:main"

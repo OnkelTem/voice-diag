@@ -12,6 +12,7 @@ from voice_diag.analyze import analyze_file
 from voice_diag.compare import compare_files
 from voice_diag.config import load_config
 from voice_diag.log import log
+from voice_diag.plot import plot_trend
 
 CFG = {}
 
@@ -83,6 +84,10 @@ def cmd_compare(args):
     compare_files(args.csv1, args.csv2)
 
 
+def cmd_plot_trend(args):
+    plot_trend(CFG, save_path=args.save)
+
+
 def cmd_list(args):
     reports_dir = Path(CFG["reports_dir"])
     if not reports_dir.exists():
@@ -120,6 +125,13 @@ def main():
     p_compare.add_argument("csv1", help="First CSV (earlier session)")
     p_compare.add_argument("csv2", help="Second CSV (later session)")
     p_compare.set_defaults(func=cmd_compare)
+
+    p_plot = subparsers.add_parser("plot", help="Visualize sessions")
+    p_plot_sub = p_plot.add_subparsers(dest="plot_cmd", required=True)
+
+    p_trend = p_plot_sub.add_parser("trend", help="Trend over time (averaged across vowels, by note)")
+    p_trend.add_argument("--save", type=str, default=None, help="Save HTML to file")
+    p_trend.set_defaults(func=cmd_plot_trend)
 
     p_list = subparsers.add_parser("list", help="List all sessions")
     p_list.set_defaults(func=cmd_list)

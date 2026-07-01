@@ -13,6 +13,7 @@
 │  analyze     │     │  .praat       │     │  sessions/*  │
 │  compare     │     └──────────────┘     │  .csv        │
 │  list        │                          └─────────────┘
+│  plot        │
 └─────────────┘
        │
        ▼
@@ -61,6 +62,7 @@
 │   ├── cli.py                  # точка входа argparse
 │   ├── analyze.py              # запуск Praat, парсинг CSV
 │   ├── compare.py              # дельты и цветная таблица
+│   ├── plot.py                 # Plotly-визуализация трендов
 │   └── models.py               # dataclass'ы
 ├── scripts/
 │   └── generate_sample.py      # генерация тестового WAV
@@ -86,3 +88,4 @@
 12. ✅ docs/usage.md (документация)
 13. ✅ install.sh / uninstall.sh (установка)
 14. ✅ Тестирование (генерация, анализ, сравнение)
+15. ✅ voice_diag/plot.py (Plotly-визуализация трендов)

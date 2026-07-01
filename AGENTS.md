@@ -12,6 +12,7 @@ voice-diag/
 │   ├── cli.py              # Entry point, argparse, recording
 │   ├── analyze.py          # Run Praat, parse CSV, save
 │   ├── compare.py          # Compare two sessions, color diff
+│   ├── plot.py             # Plotly trend visualization
 │   ├── config.py           # TOML config with default merge
 │   ├── models.py           # Dataclasses: Metrics, Segment, Session
 │   └── templates/
@@ -24,11 +25,12 @@ voice-diag/
 ## Key conventions
 
 - **Praat** — analysis engine only, called as a subprocess
-- **Python** — CLI orchestrator, recording, saving, comparison
+- **Python** — CLI orchestrator, recording, saving, comparison, plotting
 - **CSV** — session result storage format
+- **Plotly** — interactive HTML plots for trend visualization
 - **TOML** — config format (~/.config/voice-diag/config.toml)
 - **Sessions** — WAV in ~/.voice-diag/sessions/, reports in ~/.voice-diag/reports/
-- **Segment labels** — segment_1..N (neutral, no note assumptions)
+- **Segment labels** — from config `sounds` (e.g. G2:У, G2:А, ...)
 
 ## Praat 6.4.67 — known quirks
 
@@ -59,5 +61,6 @@ voice-diag/
 | 005 | TOML config with default merge |
 | 006 | Two-object `To PointProcess (cc)` command |
 | 007 | Silence detection parameters for vocals |
+| 008 | Plotly visualization for trend analysis |
 
 Full text: `docs/adr/NN-title.md`

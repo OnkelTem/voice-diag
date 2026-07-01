@@ -17,5 +17,7 @@
 # sessions_dir = "~/.voice-diag/sessions"
 # reports_dir = "~/.voice-diag/reports"
 
-# Sound labels mapped to segments by position (in order of singing)
-# sounds = ["G2:У", "G2:А", "G2:И", "F2:У", "F2:А", "F2:И", "E2:У", "E2:А", "E2:И", "D2:У", "D2:А", "D2:И", "C2:У", "C2:А", "C2:И"]
+# Sound labels — grouped by vowels and notes for visualization
+# [sounds]
+# vowels = ["У", "А", "И"]
+# notes = ["G2", "F2", "E2", "D2", "C2"]
